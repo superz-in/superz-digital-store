@@ -1,0 +1,7 @@
+# Render Blueprint - Superz Digital Store (Static Site, always running, never sleeps)
+services:
+  - type: web
+    name: superz-digital-store
+    runtime: static
+    buildCommand: echo "Static site, no build needed"
+    staticPublishPath: .

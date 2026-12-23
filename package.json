@@ -1,0 +1,1 @@
+{"description":"Digital product store for Superz - Reel-to-Sale Playbook, AI Product Photo Pack, UGC Reels","engines":{"node":">=18"},"main":"server.js","name":"superz-digital-store","scripts":{"start":"node server.js"},"version":"1.0.0"}
