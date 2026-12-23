@@ -95,6 +95,25 @@
     <p class="lead">Pick what you need. Pay by UPI using the button or QR code, then send the payment screenshot on Instagram DM. We verify it and deliver your product digitally.</p>
     <div class="grid">
 
+      <div class="card" style="border:3px dashed var(--red)">
+        <span class="tag" style="background:#ffe1de;color:var(--red)">Payment Test</span>
+        <h3>Test Product — ₹1</h3>
+        <p>Only for testing the payment flow. Pay ₹1, send the screenshot on DM, and see exactly how delivery works.</p>
+        <ul>
+          <li>Real UPI payment of ₹1</li>
+          <li>Test the full order flow</li>
+          <li>Sample PDF delivered on DM</li>
+        </ul>
+        <div class="price">
+          <div class="now">₹1</div>
+          <div class="per">one-time · payment test only</div>
+          <a class="btn red" href="https://ig.me/m/superz.in" target="_blank" rel="noopener">DM "TEST" after paying</a>
+          <a class="btn upi" href="upi://pay?pa=22661nk@ybl&amp;pn=Superz%20Store&amp;am=1&amp;cu=INR&amp;tn=Test%20Product">Pay by UPI — ₹1</a>
+          <img class="qr" src="upi-test-1.png" alt="UPI QR code — Test Product ₹1" width="180" height="180" loading="lazy">
+          <p class="upi-note">Scan the QR or tap the button. UPI ID: <b>22661nk@ybl</b><br>After paying ₹1, DM the screenshot to test delivery.</p>
+        </div>
+      </div>
+
       <div class="card featured">
         <span class="tag">Digital Playbook</span>
         <h3>Reel-to-Sale Playbook</h3>
@@ -181,6 +200,7 @@
         <button class="btn" onclick="startDemo('playbook')">Demo: Playbook ₹499</button>
         <button class="btn" onclick="startDemo('photo')">Demo: Photo Pack ₹999</button>
         <button class="btn" onclick="startDemo('ugc')">Demo: UGC Reels ₹1,500</button>
+        <button class="btn" onclick="startDemo('test')">Demo: Test Product ₹1</button>
       </div>
     </div>
   </section>
@@ -227,6 +247,9 @@ const DEMO = {
     delivery:"<b>Your first reel is being made</b><p>In the real flow, you send product photos and prices on DM, we send the first reel preview, and after your approval and advance, 3 ready reels with captions are delivered every week.</p>",
     action:'<a class="btn upi" href="https://ig.me/m/superz.in" target="_blank" rel="noopener">Order on DM — Send UGC</a>'}
 };
+DEMO.test = {name:"Test Product", amount:"₹1",
+  delivery:"<b>Test delivery successful</b><p>This is how delivery looks. In the real ₹1 test, you pay by UPI, DM the screenshot, we verify, and the sample PDF is sent to you.</p>",
+  action:'<a class="btn upi" href="reel-to-sale-playbook-sample.pdf" download>Download Sample PDF</a>'};
 let demoKey = "playbook";
 function setProgress(n){document.querySelectorAll("#demoProgress i").forEach((el,i)=>el.classList.toggle("on", i<n));}
 function startDemo(key){
