@@ -3,200 +3,124 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Superz Store — Digital Products for Instagram Sellers</title>
-<meta name="description" content="Reel-to-Sale Playbook, AI Product Photo Pack and UGC Reels for Indian creators and small Instagram sellers.">
+<title>India Hiring Calendar 2027 — Superz Store</title>
+<meta name="description" content="86 hiring opportunities for 2027 in one 47-page PDF + Excel tracker. Government, private, banking, IT, internships — with official links. ₹399.">
 <style>
-  :root{--bg:#fff8ec;--ink:#141310;--muted:#5c574d;--card:#fff;--red:#e63b2e;--green:#0f7a4d;--yellow:#ffc531;--line:#eadfc8;--radius:22px}
+  :root{--bg:#f7f7f1;--ink:#0a0a0a;--lime:#c7ff2e;--muted:#5c646c;--line:#dfe3d8;--card:#fff;--radius:24px}
   *{box-sizing:border-box}html{scroll-behavior:smooth}
   body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
   a{color:inherit}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-  header{position:sticky;top:0;background:rgba(255,248,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+  header{position:sticky;top:0;background:rgba(10,10,10,.96);z-index:10}
   .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
-  .logo{font-weight:900;letter-spacing:-.02em;font-size:22px}.logo span{color:var(--red)}
-  .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;padding:14px 26px;border-radius:999px;font-size:16px}
-  .btn.red{background:var(--red)}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
-  .hero{padding:64px 0 36px;text-align:center}
-  .eyebrow{display:inline-block;background:var(--yellow);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
-  h1{font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.03em;margin:18px auto 16px;font-weight:900;max-width:14em}
-  h1 .hl{background:linear-gradient(transparent 62%,var(--yellow) 62%)}h1 .red{color:var(--red)}
-  .sub{font-size:19px;color:var(--muted);max-width:38em;margin:0 auto 28px}
-  section{padding:48px 0}h2.sec{font-size:clamp(28px,4vw,42px);letter-spacing:-.02em;margin:0 0 10px;font-weight:900}
+  .logo{font-weight:900;letter-spacing:-.02em;font-size:22px;color:#fff}.logo span{color:var(--lime)}
+  .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;padding:14px 26px;border-radius:999px;font-size:16px;border:0;cursor:pointer;font-family:inherit;text-align:center}
+  .btn.lime{background:var(--lime);color:var(--ink)}
+  .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+  .hero{background:var(--ink);color:#fff;padding:64px 0 72px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  @media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+  .eyebrow{display:inline-block;background:var(--lime);color:var(--ink);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+  h1{font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.03em;margin:18px 0 16px;font-weight:900}
+  h1 .lime{color:var(--lime)}
+  .sub{font-size:19px;color:#cfd4da;max-width:34em;margin:0 0 28px}
+  .stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .stat{border:1px solid #2b2b2b;border-radius:16px;padding:14px 18px}
+  .stat b{display:block;font-size:24px;color:var(--lime)}
+  .stat span{font-size:13px;color:#aeb6bf}
+  .hero img{width:100%;border-radius:28px;display:block}
+  section{padding:56px 0}
+  h2.sec{font-size:clamp(28px,4vw,42px);letter-spacing:-.02em;margin:0 0 10px;font-weight:900}
   .lead{color:var(--muted);font-size:18px;max-width:42em;margin:0 0 32px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column}
-  .card.featured{border:3px solid var(--ink);box-shadow:0 24px 48px rgba(20,19,16,.14)}
-  .tag{align-self:flex-start;background:var(--yellow);font-weight:800;font-size:12px;letter-spacing:.07em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
-  .tag.green{background:#d9f2e4;color:var(--green)}
-  .card h3{margin:14px 0 8px;font-size:24px;letter-spacing:-.01em}
-  .card p{margin:0 0 16px;color:var(--muted)}
-  .card ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:9px;font-weight:600}
-  .card ul li::before{content:"✓ ";color:var(--green);font-weight:900}
-  .price{margin-top:auto}.price .was{color:#a49c8a;text-decoration:line-through;font-weight:700}
-  .price .now{font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
-  .price .per{color:var(--muted);margin-bottom:18px}
-  .price .btn{display:block;text-align:center;margin-bottom:12px}
-  .btn.upi{background:var(--green)}
-  .qr{display:block;margin:6px auto 10px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:8px}
-  .upi-note{text-align:center;font-size:14px;color:var(--muted);margin:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .tile h3{margin:0 0 8px;font-size:20px}.tile p{margin:0;color:var(--muted)}
+  .buy-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+  @media(max-width:820px){.buy-grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:3px solid var(--ink);border-radius:28px;padding:32px;box-shadow:0 24px 48px rgba(10,10,10,.12)}
+  .card ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px;font-weight:600}
+  .card ul li::before{content:"✓ ";font-weight:900}
+  .was{color:#9aa3ab;text-decoration:line-through;font-weight:700}
+  .now{font-size:56px;font-weight:900;letter-spacing:-.03em;line-height:1.05}
+  .per{color:var(--muted);margin-bottom:20px}
+  .card .btn{display:block;width:100%;margin-bottom:12px}
+  .note{text-align:center;font-size:14px;color:var(--muted);margin:0}
   .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:step}
   .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
-  .step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;font-size:19px;margin-bottom:14px}
+  .step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--lime);color:var(--ink);font-weight:900;font-size:19px;margin-bottom:14px}
   .step h3{margin:0 0 8px}.step p{margin:0;color:var(--muted)}
   details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
   summary{font-weight:800;cursor:pointer;font-size:17px}details p{color:var(--muted);margin:10px 0 0}
-  footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--muted);font-size:14px;text-align:center}
-  .small{font-size:14px;color:var(--muted)}
-
-  .demo-box{background:var(--ink);color:#fff;border-radius:28px;padding:40px}
-  .demo-box h2{font-size:clamp(26px,4vw,38px);margin:0 0 10px;letter-spacing:-.02em}
-  .demo-box p{color:#d8d2c4;max-width:42em}
-  .demo-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-  .demo-btns .btn{background:#23211c;border:1px solid #37342b;cursor:pointer;font-family:inherit}
-  .overlay{position:fixed;inset:0;background:rgba(20,19,16,.65);display:none;place-items:center;z-index:50;padding:18px}
-  .overlay.open{display:grid}
-  .modal{background:#fff;border-radius:26px;max-width:440px;width:100%;padding:32px 28px;text-align:center;position:relative;max-height:92vh;overflow:auto}
-  .modal .demo-tag{display:inline-block;background:var(--yellow);font-weight:900;font-size:12px;letter-spacing:.08em;padding:5px 12px;border-radius:999px;text-transform:uppercase}
-  .modal h3{font-size:26px;margin:14px 0 8px}
-  .modal p{color:var(--muted);margin:0 0 18px}
-  .modal .amount{font-size:48px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
-  .modal .btn{display:block;width:100%;margin-bottom:12px;cursor:pointer;font-family:inherit}
-  .modal .close{position:absolute;top:14px;right:16px;background:none;border:0;font-size:26px;cursor:pointer;color:var(--muted);line-height:1}
-  .spinner{width:54px;height:54px;border:6px solid var(--line);border-top-color:var(--green);border-radius:50%;margin:22px auto;animation:spin .9s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .tick{width:72px;height:72px;border-radius:50%;background:#d9f2e4;color:var(--green);display:grid;place-items:center;font-size:38px;font-weight:900;margin:10px auto 6px}
-  .delivery{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;text-align:left}
-  .delivery b{display:block;margin-bottom:6px}
-  .delivery p{margin:0;font-size:15px}
-  .progress{display:flex;gap:6px;justify-content:center;margin:18px 0 4px}
-  .progress i{width:34px;height:6px;border-radius:99px;background:var(--line)}
-  .progress i.on{background:var(--green)}
-
+  footer{background:var(--ink);color:#aeb6bf;padding:36px 0 56px;font-size:14px;text-align:center}
+  footer a{color:var(--lime)}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap nav">
     <div class="logo">Superz<span> Store</span></div>
-    <a class="btn red" href="#products">See Products</a>
+    <a class="btn lime" href="#buy">Buy — ₹399</a>
   </div>
 </header>
 
-<main class="wrap">
-  <div class="hero">
-    <span class="eyebrow">For Indian creators &amp; small sellers</span>
-    <h1>Get <span class="hl">customers</span> from your reels, not just <span class="red">views.</span></h1>
-    <p class="sub">Digital products and ready-made content that make selling on Instagram simple — a playbook, product photos and UGC reels, all in one place.</p>
-    <a class="btn red" href="#products">Start Now</a>
-    <p class="small" style="margin-top:14px">UPI payment accepted · Digital delivery after payment · Support on DM</p>
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">For students, freshers &amp; job seekers</span>
+      <h1>India Hiring Calendar <span class="lime">2027</span></h1>
+      <p class="sub">Every major hiring opportunity of 2027 in one place — government, private,
+      banking, IT and internships, month by month, with official links. Miss a date, miss the whole year.</p>
+      <a class="btn lime" href="#buy">Get the Calendar — ₹399</a>
+      <a class="btn" style="background:#1c1c1c;margin-left:10px" href="india-hiring-calendar-2027-sample.pdf" download>Free Sample PDF</a>
+      <div class="stats">
+        <div class="stat"><b>86</b><span>opportunities</span></div>
+        <div class="stat"><b>47</b><span>page PDF</span></div>
+        <div class="stat"><b>12</b><span>months covered</span></div>
+        <div class="stat"><b>Excel</b><span>tracker included</span></div>
+      </div>
+    </div>
+    <img src="hiring-calendar-product.png" alt="India Hiring Calendar 2027 product cover">
   </div>
+</div>
 
-  <section id="products">
-    <h2 class="sec">Products</h2>
-    <p class="lead">Pick what you need. Pay by UPI using the UPI button, then send the payment screenshot on Instagram DM. We verify it and deliver your product digitally.</p>
+<main class="wrap">
+  <section>
+    <h2 class="sec">What's inside</h2>
+    <p class="lead">One calendar for your whole job search year. No more checking 45 websites every week.</p>
     <div class="grid">
-
-      <div class="card" style="border:3px dashed var(--red)">
-        <span class="tag" style="background:#ffe1de;color:var(--red)">Payment Test</span>
-        <h3>Test Product — ₹1</h3>
-        <p>Only for testing the payment flow. Pay ₹1, send the screenshot on DM, and see exactly how delivery works.</p>
-        <ul>
-          <li>Real UPI payment of ₹1</li>
-          <li>Test the full order flow</li>
-          <li>Sample PDF delivered on DM</li>
-        </ul>
-        <div class="price">
-          <div class="now">₹1</div>
-          <div class="per">one-time · payment test only</div>
-          <a class="btn red" href="https://ig.me/m/superz.in" target="_blank" rel="noopener">DM "TEST" after paying</a>
-          <a class="btn upi" href="upi://pay?pa=22661nk@ybl&amp;pn=Superz%20Store&amp;am=1&amp;cu=INR&amp;tn=Test%20Product">Pay by UPI — ₹1</a>
-          <p class="upi-note">Tap the button to pay. UPI ID: <b>22661nk@ybl</b><br>After paying ₹1, DM the screenshot to test delivery.</p>
-        </div>
-      </div>
-
-      <div class="card featured">
-        <span class="tag">Digital Playbook</span>
-        <h3>Reel-to-Sale Playbook</h3>
-        <p>Ready hooks, scripts, captions and DM replies — make reels on your phone that actually sell.</p>
-        <ul>
-          <li>30 Desire Hooks, copy-paste ready</li>
-          <li>7-day reel calendar with scripts</li>
-          <li>DM and WhatsApp sales scripts</li>
-          <li>UGC ad template bonus</li>
-        </ul>
-        <div class="price">
-          <div class="was">₹999</div>
-          <div class="now">₹499</div>
-          <div class="per">one-time · instant digital access</div>
-          <a class="btn red" href="https://ig.me/m/superz.in" target="_blank" rel="noopener">DM "PLAYBOOK" to Buy</a>
-          <a class="btn upi" href="upi://pay?pa=22661nk@ybl&amp;pn=Superz%20Store&amp;am=499&amp;cu=INR&amp;tn=Reel-to-Sale%20Playbook">Pay by UPI — ₹499</a>
-          <p class="upi-note">Tap the button to pay. UPI ID: <b>22661nk@ybl</b><br>After paying, DM us the screenshot and the playbook download will be sent to you.</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <span class="tag green">For Sellers</span>
-        <h3>AI Product Photo Pack</h3>
-        <p>Turn a normal product photo into a professional selling photo. Watermark preview first, pay only if you like it.</p>
-        <ul>
-          <li>10 professional product photos</li>
-          <li>Clean background, premium look</li>
-          <li>Preview first, then advance</li>
-          <li>Catalog pack also available</li>
-        </ul>
-        <div class="price">
-          <div class="now">₹999</div>
-          <div class="per">10 images · preview first</div>
-          <a class="btn" href="https://ig.me/m/superz.in" target="_blank" rel="noopener">DM "PHOTO" to Order</a>
-          <a class="btn upi" href="upi://pay?pa=22661nk@ybl&amp;pn=Superz%20Store&amp;am=999&amp;cu=INR&amp;tn=AI%20Product%20Photo%20Pack">Pay by UPI — ₹999</a>
-          <p class="upi-note">Tap the button to pay. UPI ID: <b>22661nk@ybl</b><br>After paying, DM us the screenshot and the playbook download will be sent to you.</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <span class="tag green">Weekly Service</span>
-        <h3>UGC Reels Service</h3>
-        <p>3 ready reels for your product every week, captions included. You just send product photos and prices.</p>
-        <ul>
-          <li>3 reels a week, captions ready</li>
-          <li>Hook, voice and style changes possible</li>
-          <li>First reel preview before payment</li>
-          <li>Built for small sellers</li>
-        </ul>
-        <div class="price">
-          <div class="now">₹1,500</div>
-          <div class="per">per week · 3 reels</div>
-          <a class="btn" href="https://ig.me/m/superz.in" target="_blank" rel="noopener">DM "UGC" to Order</a>
-          <a class="btn upi" href="upi://pay?pa=22661nk@ybl&amp;pn=Superz%20Store&amp;am=1500&amp;cu=INR&amp;tn=UGC%20Reels%20Service">Pay by UPI — ₹1,500</a>
-          <p class="upi-note">Tap the button to pay. UPI ID: <b>22661nk@ybl</b><br>After paying, DM us the screenshot and the playbook download will be sent to you.</p>
-        </div>
-      </div>
-
+      <div class="tile"><h3>Month-by-month calendar</h3><p>January to December 2027 — who hires, when applications open, and the dates to circle.</p></div>
+      <div class="tile"><h3>Every track covered</h3><p>Government jobs, private companies, IT &amp; software, banking, internships and apprenticeships.</p></div>
+      <div class="tile"><h3>Official links</h3><p>Every opportunity card has a tappable official link, so you apply only on the real website.</p></div>
+      <div class="tile"><h3>Full details per job</h3><p>Qualification, age limit, application window, exam stage, salary or stipend, fee and selection process.</p></div>
+      <div class="tile"><h3>Excel tracker</h3><p>Editable Excel file to track your applications, deadlines and status through the year.</p></div>
+      <div class="tile"><h3>Honest dates</h3><p>Clearly marked: officially announced, expected, or tentative — no fake confirmed dates.</p></div>
     </div>
   </section>
 
-  <section>
-    <h2 class="sec">How you get your product after paying</h2>
-    <p class="lead">No complicated checkout. Four simple steps, and you can try the full flow in the demo below — no real payment.</p>
-    <div class="steps">
-      <div class="step"><h3>Pay by UPI</h3><p>Tap the green UPI button on the product. The amount and our UPI ID are already filled in.</p></div>
-      <div class="step"><h3>Send the screenshot</h3><p>DM the payment screenshot to <b>@superz.in</b> on Instagram with the product name.</p></div>
-      <div class="step"><h3>We verify</h3><p>We match your screenshot with the payment received and confirm your order on DM.</p></div>
-      <div class="step"><h3>Product delivered</h3><p>Playbook: download link sent on DM/email. Photo Pack: final images sent digitally. UGC Reels: ready reels sent every week.</p></div>
-    </div>
-  </section>
-
-
-  <section>
-    <div class="demo-box">
-      <span class="eyebrow">Payment Demo</span>
-      <h2 style="margin-top:16px">See exactly what happens after you pay</h2>
-      <p>This is a demo only — no real money moves. Pick a product and walk through the full journey:
-      payment, screenshot, verification, and delivery of your product.</p>
-      <div class="demo-btns">
-        <button class="btn" onclick="startDemo('playbook')">Demo: Playbook ₹499</button>
-        <button class="btn" onclick="startDemo('photo')">Demo: Photo Pack ₹999</button>
-        <button class="btn" onclick="startDemo('ugc')">Demo: UGC Reels ₹1,500</button>
-        <button class="btn" onclick="startDemo('test')">Demo: Test Product ₹1</button>
+  <section id="buy">
+    <div class="buy-grid">
+      <div>
+        <h2 class="sec">Get your copy</h2>
+        <p class="lead">47-page premium PDF + Excel tracker, delivered digitally. Download the free
+        sample first to see the quality — official links unlock in the full PDF.</p>
+        <div class="steps" style="grid-template-columns:1fr">
+          <div class="step"><h3>Pay ₹399</h3><p>Tap the pay button. Your UPI app opens with the amount already filled in.</p></div>
+          <div class="step"><h3>Send the screenshot</h3><p>DM the payment screenshot to <b>@superz.in</b> on Instagram.</p></div>
+          <div class="step"><h3>Get PDF + Excel</h3><p>After verification, the full PDF and Excel tracker are sent to you digitally.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="was">₹999</div>
+        <div class="now">₹399</div>
+        <div class="per">one-time · PDF + Excel · digital delivery</div>
+        <ul>
+          <li>47-page India Hiring Calendar 2027 PDF</li>
+          <li>86 opportunities, Jan–Dec 2027</li>
+          <li>Official application links</li>
+          <li>Editable Excel tracker</li>
+        </ul>
+        <a class="btn lime" href="upi://pay?pa=22661nk@ybl&amp;pn=Superz%20Store&amp;am=399&amp;cu=INR&amp;tn=India%20Hiring%20Calendar%202027">Pay by UPI — ₹399</a>
+        <a class="btn ghost" href="https://ig.me/m/superz.in" target="_blank" rel="noopener">DM "2027" on Instagram</a>
+        <p class="note">UPI ID: <b>22661nk@ybl</b><br>After paying, DM the screenshot and your PDF + Excel will be sent to you.</p>
       </div>
     </div>
   </section>
@@ -204,86 +128,23 @@
   <section>
     <h2 class="sec">Questions</h2>
     <p class="lead">Simple answers, no jargon.</p>
-    <details><summary>I have very few followers. Will this work for me?</summary>
-      <p>Yes. Everything here is built for small accounts. One clear offer for one specific audience can bring customers even with a few hundred followers.</p></details>
-    <details><summary>How do I pay?</summary>
-      <p>Pay by UPI using the green UPI button on the product — our UPI ID is <b>22661nk@ybl</b>. After paying, DM the screenshot to @superz.in. For the Photo Pack and UGC Reels, please confirm your order on DM first, because advance is taken only after you approve the preview.</p></details>
-    <details><summary>How will I receive my product?</summary>
-      <p>Everything is digital. The Playbook download link is sent on DM/email after payment verification. Photo Pack images and UGC reels are sent digitally once ready. Try the payment demo above to see the full flow.</p></details>
-    <details><summary>Can I ask for changes?</summary>
-      <p>Yes. For reels, tell us what to change — hook, voice, caption or style — and we will adjust it for your product.</p></details>
+    <details><summary>Who is this for?</summary>
+      <p>Students, freshers, graduates, diploma holders and experienced professionals planning their 2027 job search in India.</p></details>
+    <details><summary>How do I pay and get the product?</summary>
+      <p>Pay ₹399 by UPI using the button above (UPI ID <b>22661nk@ybl</b>), then DM the payment screenshot to @superz.in. After verification, the full PDF and Excel tracker are sent to you digitally.</p></details>
+    <details><summary>Are the dates confirmed?</summary>
+      <p>Every entry is marked honestly — officially announced, expected based on previous cycles, or tentative. Official links are included so you can always check the latest notification.</p></details>
+    <details><summary>Can I see a sample first?</summary>
+      <p>Yes, download the free sample PDF from the top of this page. Official links are locked in the sample and unlock in the full PDF.</p></details>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    Superz Store · For Indian creators &amp; small sellers ·
+    Superz Store · India Hiring Calendar 2027 ·
     <a href="https://instagram.com/superz.in" target="_blank" rel="noopener">@superz.in</a>
+    <br><span style="font-size:12px">This calendar is a planning guide; always confirm details on the official website before applying.</span>
   </div>
 </footer>
-
-<div class="overlay" id="demoOverlay" role="dialog" aria-modal="true" aria-label="Payment demo">
-  <div class="modal">
-    <button class="close" onclick="closeDemo()" aria-label="Close demo">&times;</button>
-    <span class="demo-tag">Demo — No Real Payment</span>
-    <div id="demoBody"></div>
-    <div class="progress" id="demoProgress"><i></i><i></i><i></i><i></i></div>
-  </div>
-</div>
-
-<script>
-const DEMO = {
-  playbook: {name:"Reel-to-Sale Playbook", amount:"₹499",
-    delivery:"<b>Your Playbook is ready</b><p>In the real flow, the full playbook download link is sent to your Instagram DM and email right after verification. Here is a sample PDF so you can see exactly what the delivery looks like.</p>",
-    action:'<a class="btn upi" href="reel-to-sale-playbook-sample.pdf" download>Download Sample Playbook PDF</a>'},
-  photo: {name:"AI Product Photo Pack", amount:"₹999",
-    delivery:"<b>Your photos are on the way</b><p>In the real flow, we first send watermark previews on DM. After you approve and pay the advance, the final 10 professional images are sent to your DM/email, ready to post.</p>",
-    action:'<a class="btn upi" href="https://ig.me/m/superz.in" target="_blank" rel="noopener">Order on DM — Send PHOTO</a>'},
-  ugc: {name:"UGC Reels Service", amount:"₹1,500",
-    delivery:"<b>Your first reel is being made</b><p>In the real flow, you send product photos and prices on DM, we send the first reel preview, and after your approval and advance, 3 ready reels with captions are delivered every week.</p>",
-    action:'<a class="btn upi" href="https://ig.me/m/superz.in" target="_blank" rel="noopener">Order on DM — Send UGC</a>'}
-};
-DEMO.test = {name:"Test Product", amount:"₹1",
-  delivery:"<b>Test delivery successful</b><p>This is how delivery looks. In the real ₹1 test, you pay by UPI, DM the screenshot, we verify, and the sample PDF is sent to you.</p>",
-  action:'<a class="btn upi" href="reel-to-sale-playbook-sample.pdf" download>Download Sample PDF</a>'};
-let demoKey = "playbook";
-function setProgress(n){document.querySelectorAll("#demoProgress i").forEach((el,i)=>el.classList.toggle("on", i<n));}
-function startDemo(key){
-  demoKey = key;
-  document.getElementById("demoOverlay").classList.add("open");
-  const d = DEMO[key]; setProgress(1);
-  document.getElementById("demoBody").innerHTML =
-    '<h3>Step 1 of 4 — Payment</h3><p>' + d.name + '</p><div class="amount">' + d.amount + '</div>' +
-    '<p>UPI ID: <b>22661nk@ybl</b><br>In the real flow, your UPI app opens with this amount already filled in.</p>' +
-    '<button class="btn upi" onclick="demoPay()">Demo Pay ' + d.amount + '</button>' +
-    '<p class="small">Demo only. No money will be taken.</p>';
-}
-function demoPay(){
-  setProgress(2);
-  document.getElementById("demoBody").innerHTML =
-    '<h3>Processing payment…</h3><div class="spinner"></div><p>Your UPI app confirms the payment.</p>';
-  setTimeout(function(){
-    const d = DEMO[demoKey]; setProgress(3);
-    document.getElementById("demoBody").innerHTML =
-      '<div class="tick">✓</div><h3>Step 2 of 4 — Payment successful</h3>' +
-      '<p>' + d.amount + ' paid for ' + d.name + ' (demo).<br>Now send the payment screenshot to <b>@superz.in</b> on Instagram DM with the product name.</p>' +
-      '<button class="btn red" onclick="demoVerify()">Demo: Screenshot Sent</button>';
-  }, 1600);
-}
-function demoVerify(){
-  setProgress(3);
-  document.getElementById("demoBody").innerHTML =
-    '<h3>Step 3 of 4 — Verifying…</h3><div class="spinner"></div><p>We match your screenshot with the payment received and confirm your order on DM.</p>';
-  setTimeout(function(){
-    const d = DEMO[demoKey]; setProgress(4);
-    document.getElementById("demoBody").innerHTML =
-      '<div class="tick">✓</div><h3>Step 4 of 4 — Product delivered</h3>' +
-      '<div class="delivery">' + d.delivery + '</div>' + d.action +
-      '<button class="btn ghost" onclick="closeDemo()">Close Demo</button>';
-  }, 1600);
-}
-function closeDemo(){document.getElementById("demoOverlay").classList.remove("open");}
-document.getElementById("demoOverlay").addEventListener("click", function(e){ if(e.target === this) closeDemo(); });
-</script>
 </body>
 </html>
