@@ -56,7 +56,8 @@ const CATALOGUE = {
 };
 if (ENABLE_TEST_PRODUCT) {
   // ₹1 end-to-end test only. Enable temporarily, never list it in the store.
-  CATALOGUE["test-product"] = { title: "Test Product", price: 1, file: null };
+  CATALOGUE["test-product"] = { title: "Test Product", price: 1,
+    file: process.env.FILE_HIRING_CALENDAR || "India-Hiring-Calendar-2027.pdf" };
 }
 
 const configured = () => Boolean(CLIENT_ID && CLIENT_SECRET);
