@@ -1,0 +1,1 @@
+{"description":"Cashfree checkout backend for Superz Store (no dependencies)","engines":{"node":">=18"},"main":"server.js","name":"superz-store-backend","private":true,"scripts":{"start":"node server.js","test":"node test.js"},"version":"1.0.0"}
