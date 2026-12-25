@@ -117,6 +117,13 @@ footer ul{list-style:none}
 .drawer-foot .note{font-size:.86rem;color:var(--muted);margin-top:10px;text-align:center}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--black);color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;z-index:100;transition:transform .25s ease;max-width:92vw;text-align:center}
 .toast.show{transform:translateX(-50%) translateY(0)}
+.field{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:1rem;margin-bottom:10px;background:var(--cream);color:var(--black)}
+.field:focus{outline:2px solid var(--teal);border-color:var(--teal)}
+.manual-box{margin-top:16px;padding-top:16px;border-top:1px dashed var(--border)}
+.manual-box.highlight{outline:2px solid var(--teal);border-radius:12px;padding:16px}
+.order-banner{display:none;background:var(--white);border:2px solid var(--teal);border-radius:var(--radius);padding:22px;margin:10px 0 26px;text-align:center;box-shadow:var(--shadow)}
+.order-banner.show{display:block}
+.order-banner .btn{margin:8px 6px 0}
 </style>
 </head>
 <body>
@@ -143,6 +150,8 @@ footer ul{list-style:none}
       <div class="hero-cta"><a class="btn btn-primary" href="#shop">Browse products</a></div>
     </div>
 
+    <div class="order-banner" id="orderBanner" role="status"></div>
+
     <section id="shop">
       <h2 class="section-title">Shop</h2>
       <div class="filters" id="filters"></div>
@@ -153,9 +162,9 @@ footer ul{list-style:none}
       <h2 class="section-title">How it works</h2>
       <div class="steps">
         <div class="step"><div class="num">1</div><h3>Add to cart</h3><p>Pick one product or both together. Digital products are one copy each, so quantity is fixed at 1.</p></div>
-        <div class="step"><div class="num">2</div><h3>Pay by UPI</h3><p>Tap checkout in the cart. Your UPI app opens with the total amount already filled in.</p></div>
-        <div class="step"><div class="num">3</div><h3>Send the screenshot</h3><p>DM the payment screenshot to <strong>@superz.in</strong> on Instagram so your payment can be verified.</p></div>
-        <div class="step"><div class="num">4</div><h3>Get your PDF</h3><p>After verification, your PDF is sent to you digitally, usually within a few hours.</p></div>
+        <div class="step"><div class="num">2</div><h3>Pay securely</h3><p>Tap secure checkout in the cart and pay by UPI, card or netbanking through Cashfree. If secure checkout is not available, pay manually by UPI instead.</p></div>
+        <div class="step"><div class="num">3</div><h3>Confirm payment</h3><p>Secure checkout confirms automatically. For manual UPI, DM the payment screenshot to <strong>@superz.in</strong> on Instagram for verification.</p></div>
+        <div class="step"><div class="num">4</div><h3>Get your PDF</h3><p>After secure payment, your download appears on this page. Manual UPI orders are sent digitally after verification, usually within a few hours.</p></div>
       </div>
     </section>
 
@@ -171,7 +180,7 @@ footer ul{list-style:none}
 
     <section class="block faq" id="faq">
       <h2 class="section-title">Questions</h2>
-      <details><summary>How do I pay and get my product?</summary><p>Add products to your cart and tap checkout. Your UPI app opens with the total filled in (UPI ID: <strong>22661nk@ybl</strong>). After paying, DM the payment screenshot to @superz.in on Instagram. After verification, your PDF is sent digitally, usually within a few hours.</p></details>
+      <details><summary>How do I pay and get my product?</summary><p>Add products to your cart, enter your name, email and mobile number, and tap secure checkout to pay by UPI, card or netbanking through Cashfree. After successful payment, your download appears on this page. If secure checkout is not available, you can pay manually by UPI (UPI ID: <strong>22661nk@ybl</strong>) and DM the payment screenshot to @superz.in on Instagram; after verification, your PDF is sent digitally, usually within a few hours.</p></details>
       <details><summary>Can I buy both products together?</summary><p>Yes. Add both to the cart and pay one total amount in a single UPI payment.</p></details>
       <details><summary>Is there a free sample?</summary><p>The India Hiring Calendar 2027 has a free sample PDF on its product card. The 30-Day Emotional Pattern Reset has no free sample; it is available by purchase only.</p></details>
       <details><summary>What if my PDF does not arrive?</summary><p>DM @superz.in on Instagram with your payment screenshot. If the file was not received or the wrong file was sent, it will be resent.</p></details>
@@ -293,6 +302,23 @@ const PRODUCTS = [
     whoFor: "Anyone who wants a structured, self-guided way to notice and reset everyday emotional patterns. Educational guide only, not medical or mental-health treatment, and no outcome is guaranteed.",
     sample: null,
     dmKeyword: "RESET"
+  },
+  {
+    id: "test-product",
+    title: "Test Product — ₹1 Payment Test",
+    category: "Career",
+    price: 1,
+    anchorPrice: null,
+    cover: "hiring-calendar-product.png",
+    format: "Temporary test · Do not buy unless you are testing",
+    short: "Temporary ₹1 test product to verify Cashfree payment and automatic PDF delivery. It will be removed after the test.",
+    inside: [
+      "Pay ₹1 through Cashfree secure checkout",
+      "After payment, the download button should appear automatically"
+    ],
+    whoFor: "Store owner testing only.",
+    sample: null,
+    dmKeyword: "TEST"
   }
 ];
 /* ================= end of catalogue ================= */
@@ -449,11 +475,21 @@ function renderCart(){
   const note = cart.map(id => byId(id).title).join(" + ");
   cartFootEl.innerHTML = `
     <div class="total-row"><span>Total</span><span>${money(total)}</span></div>
-    <a class="btn btn-primary btn-block" href="${upiLink(total, note)}">Pay by UPI — ${money(total)}</a>
-    <p class="note">UPI ID: <strong>${UPI_ID}</strong><br>
-    After paying, DM the payment screenshot to <strong>@superz.in</strong> on Instagram.
-    Your PDF${cart.length > 1 ? "s are" : " is"} sent after verification, usually within a few hours.</p>
-    <a class="btn btn-outline btn-block" style="margin-top:12px" href="https://ig.me/m/superz.in" target="_blank" rel="noopener">DM screenshot on Instagram</a>`;
+    <input class="field" id="custName" type="text" placeholder="Your name" autocomplete="name">
+    <input class="field" id="custEmail" type="email" placeholder="Email for delivery" autocomplete="email">
+    <input class="field" id="custPhone" type="tel" placeholder="10-digit mobile number" autocomplete="tel" maxlength="13">
+    <button class="btn btn-primary btn-block" id="secureCheckout">Pay securely — ${money(total)}</button>
+    <p class="note">Secure checkout by Cashfree: UPI, cards and netbanking.
+    After successful payment your download appears on this page.</p>
+    <div class="manual-box" id="manualBox">
+      <p class="note" style="margin:0 0 10px">Or pay manually by UPI:</p>
+      <a class="btn btn-outline btn-block" href="${upiLink(total, note)}">Pay by UPI — ${money(total)}</a>
+      <p class="note">UPI ID: <strong>${UPI_ID}</strong><br>
+      After paying, DM the payment screenshot to <strong>@superz.in</strong> on Instagram.
+      Your PDF${cart.length > 1 ? "s are" : " is"} sent after verification, usually within a few hours.</p>
+      <a class="btn btn-outline btn-block" style="margin-top:12px" href="https://ig.me/m/superz.in" target="_blank" rel="noopener">DM screenshot on Instagram</a>
+    </div>`;
+  document.getElementById("secureCheckout").addEventListener("click", secureCheckout);
 }
 function openCart(){ drawer.classList.add("open"); drawerOverlay.classList.add("open"); }
 function closeCart(){ drawer.classList.remove("open"); drawerOverlay.classList.remove("open"); }
@@ -462,9 +498,88 @@ document.getElementById("closeCart").addEventListener("click", closeCart);
 drawerOverlay.addEventListener("click", closeCart);
 document.addEventListener("keydown", e => { if(e.key === "Escape"){ closeCart(); closeModal(); } });
 
+/* Secure checkout (Cashfree via backend). If the backend is not configured
+   yet, fall back honestly to the manual UPI + DM screenshot flow above. */
+const BACKEND_URL = "https://superz-store-backend.onrender.com";
+function loadCashfreeSdk(){
+  return new Promise((resolve, reject) => {
+    if(window.Cashfree) return resolve();
+    const s = document.createElement("script");
+    s.src = "https://sdk.cashfree.com/js/v3/cashfree.js";
+    s.onload = resolve; s.onerror = reject;
+    document.head.appendChild(s);
+  });
+}
+async function secureCheckout(){
+  const name = document.getElementById("custName").value.trim();
+  const email = document.getElementById("custEmail").value.trim();
+  const phone = document.getElementById("custPhone").value.replace(/\D/g, "");
+  if(!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || phone.replace(/^91(?=\d{10}$)/, "").length !== 10){
+    toast("Enter name, valid email and 10-digit mobile number");
+    return;
+  }
+  const btn = document.getElementById("secureCheckout");
+  btn.disabled = true; btn.textContent = "Starting secure checkout…";
+  try {
+    const res = await fetch(BACKEND_URL + "/api/create-order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ items: cart, customer: { name, email, phone } })
+    });
+    const data = await res.json().catch(() => ({}));
+    if(res.status === 503 || data.error === "payments_not_configured"){
+      toast("Secure checkout is not live yet. Please use manual UPI below.");
+      document.getElementById("manualBox").classList.add("highlight");
+      btn.disabled = false; btn.textContent = "Pay securely — " + money(cartTotal());
+      return;
+    }
+    if(!res.ok || !data.paymentSessionId) throw new Error(data.message || "checkout failed");
+    await loadCashfreeSdk();
+    const cashfree = window.Cashfree({ mode: data.env === "production" ? "production" : "sandbox" });
+    await cashfree.checkout({ paymentSessionId: data.paymentSessionId, redirectTarget: "_self" });
+  } catch(e) {
+    toast("Secure checkout could not start. Please use manual UPI below.");
+    const mb = document.getElementById("manualBox");
+    if(mb) mb.classList.add("highlight");
+    btn.disabled = false; btn.textContent = "Pay securely — " + money(cartTotal());
+  }
+}
+
+/* After Cashfree payment the buyer returns with ?order_id=... — poll the
+   backend (which re-checks Cashfree) and show download buttons when paid. */
+async function checkReturnedOrder(){
+  const orderId = new URLSearchParams(location.search).get("order_id");
+  if(!orderId) return;
+  const banner = document.getElementById("orderBanner");
+  banner.classList.add("show");
+  banner.innerHTML = "<h3>Checking your payment…</h3><p>Order: " + orderId + "</p>";
+  for(let attempt = 0; attempt < 40; attempt++){
+    try {
+      const res = await fetch(BACKEND_URL + "/api/order/" + encodeURIComponent(orderId));
+      const data = await res.json();
+      if(data.status === "PAID" && data.downloads && data.downloads.length){
+        banner.innerHTML = "<h3>Payment successful. Your download is ready.</h3>" +
+          "<p>Save your PDF now. Keep this page link safe.</p>" +
+          data.downloads.map(d =>
+            '<a class="btn btn-primary" href="' +
+            (d.url.startsWith("http") ? d.url : BACKEND_URL + d.url) +
+            '">Download ' + d.title + "</a>").join("");
+        return;
+      }
+      if(data.status === "FAILED" || data.status === "EXPIRED"){
+        banner.innerHTML = "<h3>Payment did not complete.</h3><p>No money should have been taken for this order. You can try again, or pay manually by UPI and DM the screenshot to @superz.in.</p>";
+        return;
+      }
+    } catch(e) { /* backend waking up; keep polling */ }
+    await new Promise(r => setTimeout(r, 3000));
+  }
+  banner.innerHTML = "<h3>Payment is still being confirmed.</h3><p>If money was deducted, DM @superz.in on Instagram with your order id: " + orderId + "</p>";
+}
+
 renderFilters();
 renderGrid();
 renderCart();
+checkReturnedOrder();
 </script>
 </body>
 </html>
