@@ -38,6 +38,8 @@ const DOWNLOAD_SECRET = process.env.DOWNLOAD_SECRET || CLIENT_SECRET;
 const PRIVATE_FILES_DIR = process.env.PRIVATE_FILES_DIR || path.join(__dirname, "private");
 const DATA_FILE = process.env.DATA_FILE || path.join(__dirname, "data", "orders.json");
 const ENABLE_TEST_PRODUCT = process.env.ENABLE_TEST_PRODUCT === "true";
+const META_PIXEL_ID = process.env.META_PIXEL_ID || "1169546119005660";
+const META_CAPI_TOKEN = process.env.META_CAPI_TOKEN || "";
 
 /* Server-side catalogue — the ONLY prices trusted. Keep in sync with the
  * PRODUCTS array in ../index.html. `file` is the private PDF filename inside
@@ -149,6 +151,23 @@ function downloadLinks(orderId, items) {
   }));
 }
 
+
+/* Meta Conversions API (server events, deduped with Pixel by event_id) */
+function sha256(v){ return crypto.createHash("sha256").update(String(v).trim().toLowerCase()).digest("hex"); }
+async function sendMetaEvent(eventName, eventId, customer, custom, sourceUrl){
+  if(!META_PIXEL_ID || !META_CAPI_TOKEN) return;
+  const user_data={};
+  if(customer && customer.email) user_data.em=[sha256(customer.email)];
+  if(customer && customer.phone) user_data.ph=[sha256("91"+String(customer.phone).replace(/\D/g,"").replace(/^91(?=\d{10}$)/,""))];
+  if(customer && customer.name){ const parts=String(customer.name).trim().toLowerCase().split(/\s+/); if(parts[0]) user_data.fn=[sha256(parts[0])]; if(parts.length>1) user_data.ln=[sha256(parts.slice(1).join(" "))]; }
+  try{
+    await fetch("https://graph.facebook.com/v21.0/"+META_PIXEL_ID+"/events?access_token="+encodeURIComponent(META_CAPI_TOKEN),{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({data:[{event_name:eventName,event_time:Math.floor(Date.now()/1000),event_id:eventId,action_source:"website",event_source_url:sourceUrl||STORE_URL,user_data,custom_data:custom||{}}]})
+    });
+  }catch(e){ console.error("Meta CAPI failed:",e.message); }
+}
+
 /* ---------- request handling ---------- */
 const ALLOWED_ORIGINS = new Set([
   STORE_URL,
@@ -219,7 +238,8 @@ async function handleCreateOrder(req, res) {
     console.error("Cashfree create order failed:", status, json && (json.message || json.code));
     return sendJson(res, 502, { error: "gateway_error", message: "Could not start checkout. Please try again or use manual UPI." });
   }
-  saveOrder(orderId, { items, amount, status: "ACTIVE", email });
+  saveOrder(orderId, { items, amount, status: "ACTIVE", email, phone, name });
+  sendMetaEvent("InitiateCheckout","checkout_"+orderId,{name,email,phone},{content_ids:items,content_type:"product",value:amount,currency:"INR",num_items:items.length},STORE_URL+"/");
   return sendJson(res, 200, {
     orderId,
     paymentSessionId: json.payment_session_id,
@@ -240,6 +260,13 @@ async function handleWebhook(req, res) {
   const orderId = order.order_id;
   if (orderId && event.type === "PAYMENT_SUCCESS_WEBHOOK") {
     saveOrder(orderId, { status: "PAID", paidAt: new Date().toISOString() });
+    const cached=loadOrders()[orderId]||{};
+    if(!cached.capiPurchaseSent){
+      const truth=await fetchOrderTruth(orderId);
+      const cd=(truth&&truth.raw&&truth.raw.customer_details)||{};
+      await sendMetaEvent("Purchase",orderId,{name:cd.customer_name||cached.name,email:cd.customer_email||cached.email,phone:cd.customer_phone||cached.phone},{content_ids:(truth&&truth.items)||cached.items||[],content_type:"product",value:(truth&&truth.amount)||cached.amount,currency:"INR"},STORE_URL+"/success.html?order_id="+orderId);
+      if(META_CAPI_TOKEN) saveOrder(orderId,{capiPurchaseSent:true});
+    }
   } else if (orderId && event.type === "PAYMENT_FAILED_WEBHOOK") {
     saveOrder(orderId, { status: "FAILED" });
   }
@@ -254,7 +281,15 @@ async function handleOrderStatus(res, orderId) {
     return sendJson(res, 404, { error: "order_not_found" });
   }
   const paid = truth.status === "PAID";
-  if (paid) saveOrder(orderId, { status: "PAID", items: truth.items });
+  if (paid){
+    saveOrder(orderId, { status: "PAID", items: truth.items });
+    const cached=loadOrders()[orderId]||{};
+    if(!cached.capiPurchaseSent && META_CAPI_TOKEN){
+      const cd=(truth.raw&&truth.raw.customer_details)||{};
+      sendMetaEvent("Purchase",orderId,{name:cd.customer_name||cached.name,email:cd.customer_email||cached.email,phone:cd.customer_phone||cached.phone},{content_ids:truth.items,content_type:"product",value:truth.amount,currency:"INR"},STORE_URL+"/success.html?order_id="+orderId)
+        .then(()=>saveOrder(orderId,{capiPurchaseSent:true}));
+    }
+  }
   return sendJson(res, 200, {
     orderId,
     status: truth.status,
