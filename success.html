@@ -9,7 +9,10 @@ h1{margin:0 0 12px;font-size:34px}p{color:#333;line-height:1.55;font-size:17px}
 .btn{display:block;background:#008080;color:#FFFDD0;text-decoration:none;font-weight:900;font-size:19px;padding:18px;border-radius:14px;margin:14px 0}
 .btn2{background:#0A0A0A;color:#C7FF2E}
 .order{font-size:13px;color:#666;word-break:break-all}.spin{font-size:44px}
-</style></head><body>
+</style><!-- Meta Pixel: Superz Store Website 2027 -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1169546119005660');fbq('track','PageView');</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1169546119005660&ev=PageView&noscript=1"/></noscript>
+</head><body>
 <header>Superz <span>Store</span></header>
 <main><section class="card" id="box">
 <div class="spin">⏳</div><h1>Checking your payment…</h1><p>Please wait a few seconds. Do not close this page.</p>
@@ -25,6 +28,7 @@ async function run(){
    const r=await fetch(BACKEND+"/api/order/"+encodeURIComponent(orderId));
    const d=await r.json();
    if(d.status==="PAID"&&d.downloads&&d.downloads.length){
+    try{fbq('track','Purchase',{content_ids:d.items||[],content_type:'product',value:d.amount,currency:'INR'},{eventID:orderId});}catch(e){}
     box.innerHTML="<div class='tick'>✓</div><h1>Payment successful!</h1><p>Your download is ready. Save your PDF now and keep this page link safe — you can open it again anytime to download.</p>"+
      d.downloads.map(x=>"<a class='btn' href='"+x.url+"'>Download "+x.title+"</a>").join("")+
      "<a class='btn btn2' href='/'>Back to store</a><p class='order'>Order: "+orderId+"</p>";

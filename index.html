@@ -125,6 +125,9 @@ footer ul{list-style:none}
 .order-banner.show{display:block}
 .order-banner .btn{margin:8px 6px 0}
 </style>
+<!-- Meta Pixel: Superz Store Website 2027 -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1169546119005660');fbq('track','PageView');</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1169546119005660&ev=PageView&noscript=1"/></noscript>
 </head>
 <body>
 
@@ -353,7 +356,6 @@ function renderFilters(){
   filtersEl.querySelectorAll(".chip").forEach(btn => {
     btn.addEventListener("click", () => {
       activeCategory = btn.dataset.cat;
-      renderFilters();
       renderGrid();
     });
   });
@@ -379,7 +381,7 @@ function renderGrid(){
           <button class="btn btn-outline" data-add="${p.id}">Add to cart</button>
           <button class="btn btn-primary" data-buy="${p.id}">Buy now</button>
         </div>
-        ${p.sample ? '<a class="sample-link" href="' + p.sample + '" target="_blank" rel="noopener">View free sample PDF</a>' : ""}
+        ${p.sample ? '<a class="sample-link" data-sample="1" href="' + p.sample + '" target="_blank" rel="noopener">View free sample PDF</a>' : ""}
       </div>
     </article>`).join("");
   grid.querySelectorAll("[data-open]").forEach(el =>
@@ -391,9 +393,11 @@ function renderGrid(){
 }
 
 /* Product detail modal */
+function track(name,data,opts){ try{ if(window.fbq) fbq(opts&&opts.custom?"trackCustom":"track",name,data||{},opts&&opts.eventID?{eventID:opts.eventID}:undefined); }catch(e){} }
 function openModal(id){
   const p = byId(id);
   if(!p) return;
+  track("ViewContent",{content_ids:[p.id],content_name:p.title,content_type:"product",value:p.price,currency:"INR"});
   modalBox.innerHTML = `
     <button class="close" id="closeModal" aria-label="Close">&times;</button>
     <img class="cover" src="${p.cover}" alt="${p.title} cover">
@@ -415,7 +419,7 @@ function openModal(id){
     <div class="actions">
       <button class="btn btn-outline" id="modalAdd">Add to cart</button>
       <button class="btn btn-primary" id="modalBuy">Buy now — ${money(p.price)}</button>
-      ${p.sample ? '<a class="btn btn-outline" href="' + p.sample + '" target="_blank" rel="noopener">View free sample PDF</a>' : ""}
+      ${p.sample ? '<a class="btn btn-outline" data-sample="1" href="' + p.sample + '" target="_blank" rel="noopener">View free sample PDF</a>' : ""}
     </div>`;
   modalOverlay.classList.add("open");
   document.getElementById("closeModal").addEventListener("click", closeModal);
@@ -434,6 +438,7 @@ function addToCart(id, silent){
     return;
   }
   cart.push(id);
+  const ap=PRODUCTS.find(x=>x.id===id); if(ap) track("AddToCart",{content_ids:[ap.id],content_name:ap.title,content_type:"product",value:ap.price,currency:"INR"});
   renderCart();
   if(!silent) toast("Added to cart");
 }
@@ -520,6 +525,7 @@ async function secureCheckout(){
       return;
     }
     if(!res.ok || !data.paymentSessionId) throw new Error(data.message || "checkout failed");
+    track("InitiateCheckout",{content_ids:cart.slice(),content_type:"product",value:data.amount||cartTotal(),currency:"INR",num_items:cart.length},{eventID:"checkout_"+data.orderId});
     await loadCashfreeSdk();
     const cashfree = window.Cashfree({ mode: data.env === "production" ? "production" : "sandbox" });
     await cashfree.checkout({ paymentSessionId: data.paymentSessionId, redirectTarget: "_self" });
@@ -560,6 +566,7 @@ async function checkReturnedOrder(){
   banner.innerHTML = "<h3>Payment is still being confirmed.</h3><p>If money was deducted, DM @superz.in on Instagram with your order id: " + orderId + "</p>";
 }
 
+document.addEventListener("click",e=>{ const a=e.target.closest("[data-sample]"); if(a) track("SampleView",{content_ids:["india-hiring-calendar-2027"],content_name:"India Hiring Calendar 2027 Free Sample",value:399,currency:"INR"},{custom:true}); });
 renderFilters();
 renderGrid();
 renderCart();
