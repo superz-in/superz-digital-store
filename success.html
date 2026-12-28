@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payment Successful — Superz Store</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#FFFDD0;color:#0A0A0A;min-height:100vh;display:flex;flex-direction:column}
+header{background:#008080;color:#FFFDD0;padding:18px 22px;font-size:26px;font-weight:900}header span{opacity:.75}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:28px 18px}
+.card{background:#fff;border:2px solid #008080;border-radius:24px;max-width:560px;width:100%;padding:38px 28px;text-align:center;box-shadow:0 18px 45px rgba(0,0,0,.12)}
+.tick{width:92px;height:92px;margin:0 auto 18px;border-radius:50%;background:#008080;color:#FFFDD0;font-size:54px;line-height:92px;font-weight:900}
+h1{margin:0 0 12px;font-size:34px}p{color:#333;line-height:1.55;font-size:17px}
+.btn{display:block;background:#008080;color:#FFFDD0;text-decoration:none;font-weight:900;font-size:19px;padding:18px;border-radius:14px;margin:14px 0}
+.btn2{background:#0A0A0A;color:#C7FF2E}
+.order{font-size:13px;color:#666;word-break:break-all}.spin{font-size:44px}
+</style></head><body>
+<header>Superz <span>Store</span></header>
+<main><section class="card" id="box">
+<div class="spin">⏳</div><h1>Checking your payment…</h1><p>Please wait a few seconds. Do not close this page.</p>
+</section></main>
+<script>
+const BACKEND="https://superz-store-backend.onrender.com";
+const orderId=new URLSearchParams(location.search).get("order_id");
+const box=document.getElementById("box");
+async function run(){
+ if(!orderId){box.innerHTML="<h1>No order found</h1><p>This page opens after payment.</p><a class='btn' href='/'>Back to store</a>";return;}
+ for(let i=0;i<40;i++){
+  try{
+   const r=await fetch(BACKEND+"/api/order/"+encodeURIComponent(orderId));
+   const d=await r.json();
+   if(d.status==="PAID"&&d.downloads&&d.downloads.length){
+    box.innerHTML="<div class='tick'>✓</div><h1>Payment successful!</h1><p>Your download is ready. Save your PDF now and keep this page link safe — you can open it again anytime to download.</p>"+
+     d.downloads.map(x=>"<a class='btn' href='"+x.url+"'>Download "+x.title+"</a>").join("")+
+     "<a class='btn btn2' href='/'>Back to store</a><p class='order'>Order: "+orderId+"</p>";
+    return;
+   }
+   if(d.status==="FAILED"||d.status==="EXPIRED"){
+    box.innerHTML="<h1>Payment did not complete</h1><p>No money should have been taken for this order. You can try again from the store.</p><a class='btn' href='/'>Back to store</a><p class='order'>Order: "+orderId+"</p>";return;
+   }
+  }catch(e){}
+  await new Promise(r=>setTimeout(r,3000));
+ }
+ box.innerHTML="<h1>Payment is still being confirmed</h1><p>If money was deducted, DM @superz.in on Instagram with your order id.</p><p class='order'>Order: "+orderId+"</p><a class='btn' href='/'>Back to store</a>";
+}
+run();
+</script></body></html>
