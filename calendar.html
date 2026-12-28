@@ -35,7 +35,7 @@ details{background:#fff;border-radius:12px;padding:16px;margin:10px 0}summary{fo
 <p class="sub">India Hiring Calendar 2027 puts <b>86 hiring opportunities</b> month by month in one <b>47-page PDF</b> — so you prepare before the form opens, not after it closes.</p>
 <div class="badges"><span class="badge">Government</span><span class="badge">Banking</span><span class="badge">IT &amp; Private</span><span class="badge">Railways</span><span class="badge">Defence &amp; PSU</span><span class="badge">Internships</span><span class="badge">Apprenticeships</span></div>
 <p><span class="price">₹399</span> <span class="strike">₹999</span> <b>Full PDF</b></p>
-<a class="btn" href="/#shop">Get the Calendar — ₹399</a>
+<a class="btn buyBtn" href="#buy">Get the Calendar — ₹399</a>
 <a class="btn btn2" href="/india-hiring-calendar-2027-sample.pdf" target="_blank" rel="noopener">View Free Sample</a>
 <p class="small">Secure checkout on Superz Store. PDF download after successful payment. Check the free sample first — no risk.</p>
 </div><img src="/hiring-calendar-product.png" alt="India Hiring Calendar 2027 cover"></section>
@@ -61,7 +61,32 @@ details{background:#fff;border-radius:12px;padding:16px;margin:10px 0}summary{fo
 <details><summary>How do I get the PDF?</summary><p>Buy on Superz Store through secure checkout. After successful payment, your download appears on the store page.</p></details>
 <details><summary>Who is this for?</summary><p>Students, freshers, graduates, diploma / ITI holders and experienced professionals targeting 2027 hiring in India.</p></details>
 
-<div class="sticky"><a href="/#shop">Get it now — ₹399</a></div>
+<div class="sticky"><a class="buyBtn" href="#buy">Get it now — ₹399</a></div>
 <p class="small">Superz Store • Calendar details should be confirmed on the official websites linked inside the PDF.</p>
-</main><script>fbq('track','ViewContent',{content_ids:['india-hiring-calendar-2027'],content_name:'India Hiring Calendar 2027',content_type:'product',value:399,currency:'INR'});
-document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;if(a.href.indexOf('sample.pdf')>-1)fbq('trackCustom','SampleView',{content_ids:['india-hiring-calendar-2027'],content_name:'India Hiring Calendar 2027 Free Sample',value:399,currency:'INR'});if(a.href.indexOf('#shop')>-1)fbq('track','AddToCart',{content_ids:['india-hiring-calendar-2027'],content_name:'India Hiring Calendar 2027',content_type:'product',value:399,currency:'INR'});});</script></body></html>
+<div id="buyModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;padding:18px"><div style="background:#FFFDD0;max-width:440px;margin:8vh auto;border-radius:18px;padding:24px">
+<h2 style="margin:0 0 6px">India Hiring Calendar 2027</h2><p style="margin:0 0 16px"><b>₹399</b> Full PDF • Instant download after payment</p>
+<input id="custName" placeholder="Your name" autocomplete="name" style="width:100%;padding:14px;margin:6px 0;border:2px solid #008080;border-radius:10px;font-size:16px">
+<input id="custEmail" type="email" placeholder="Email for delivery" autocomplete="email" style="width:100%;padding:14px;margin:6px 0;border:2px solid #008080;border-radius:10px;font-size:16px">
+<input id="custPhone" type="tel" placeholder="10-digit mobile number" autocomplete="tel" style="width:100%;padding:14px;margin:6px 0;border:2px solid #008080;border-radius:10px;font-size:16px">
+<p id="buyMsg" style="color:#b00020;font-weight:700"></p>
+<button id="payBtn" style="width:100%;background:#008080;color:#FFFDD0;border:0;padding:16px;border-radius:12px;font-size:18px;font-weight:900">Pay securely — ₹399</button>
+<button id="closeBuy" style="width:100%;background:none;border:0;padding:12px;font-weight:700">Cancel</button>
+<p class="small">Secure checkout by Cashfree: UPI, cards and netbanking.</p></div></div></main><script>fbq('track','ViewContent',{content_ids:['india-hiring-calendar-2027'],content_name:'India Hiring Calendar 2027',content_type:'product',value:399,currency:'INR'});
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;if(a.href.indexOf('sample.pdf')>-1)fbq('trackCustom','SampleView',{content_ids:['india-hiring-calendar-2027'],content_name:'India Hiring Calendar 2027 Free Sample',value:399,currency:'INR'});if(a.href.indexOf('#shop')>-1)fbq('track','AddToCart',{content_ids:['india-hiring-calendar-2027'],content_name:'India Hiring Calendar 2027',content_type:'product',value:399,currency:'INR'});});</script><script>
+var modal=document.getElementById('buyModal');
+document.querySelectorAll('.buyBtn').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();fbq('track','AddToCart',{content_ids:['india-hiring-calendar-2027'],content_name:'India Hiring Calendar 2027',content_type:'product',value:399,currency:'INR'});modal.style.display='block';});});
+document.getElementById('closeBuy').onclick=function(){modal.style.display='none';};
+document.getElementById('payBtn').onclick=async function(){
+ var name=document.getElementById('custName').value.trim(),email=document.getElementById('custEmail').value.trim(),phone=document.getElementById('custPhone').value.replace(/\D/g,''),msg=document.getElementById('buyMsg'),btn=this;
+ if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||phone.replace(/^91(?=\d{10}$)/,'').length!==10){msg.textContent='Enter name, valid email and 10-digit mobile number';return;}
+ btn.disabled=true;btn.textContent='Starting secure checkout…';msg.textContent='';
+ try{
+  var res=await fetch('https://superz-store-backend.onrender.com/api/create-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:['india-hiring-calendar-2027'],customer:{name:name,email:email,phone:phone}})});
+  var data=await res.json().catch(function(){return{}});
+  if(!res.ok||!data.paymentSessionId)throw new Error('checkout failed');
+  fbq('track','InitiateCheckout',{content_ids:['india-hiring-calendar-2027'],content_type:'product',value:data.amount||399,currency:'INR',num_items:1},{eventID:'checkout_'+data.orderId});
+  await new Promise(function(r,j){if(window.Cashfree)return r();var sc=document.createElement('script');sc.src='https://sdk.cashfree.com/js/v3/cashfree.js';sc.onload=r;sc.onerror=j;document.head.appendChild(sc);});
+  await window.Cashfree({mode:data.env==='production'?'production':'sandbox'}).checkout({paymentSessionId:data.paymentSessionId,redirectTarget:'_self'});
+ }catch(e){msg.textContent='Secure checkout could not start. Please try again shortly.';btn.disabled=false;btn.textContent='Pay securely — ₹399';}
+};
+</script></body></html>
