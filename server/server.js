@@ -206,7 +206,7 @@ async function handleCreateOrder(req, res) {
       customer_phone: phone,
     },
     order_meta: {
-      return_url: STORE_URL + "/?order_id={order_id}",
+      return_url: STORE_URL + "/success.html?order_id={order_id}",
       ...(BACKEND_URL ? { notify_url: BACKEND_URL + "/api/cashfree-webhook" } : {}),
     },
     order_note: items.map((id) => CATALOGUE[id].title).join(" + ").slice(0, 200),
