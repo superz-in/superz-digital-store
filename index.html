@@ -379,7 +379,7 @@ function renderGrid(){
           <button class="btn btn-outline" data-add="${p.id}">Add to cart</button>
           <button class="btn btn-primary" data-buy="${p.id}">Buy now</button>
         </div>
-        ${p.sample ? '<a class="sample-link" href="' + p.sample + '" download>Download free sample PDF</a>' : ""}
+        ${p.sample ? '<a class="sample-link" href="' + p.sample + '" target="_blank" rel="noopener">View free sample PDF</a>' : ""}
       </div>
     </article>`).join("");
   grid.querySelectorAll("[data-open]").forEach(el =>
@@ -415,7 +415,7 @@ function openModal(id){
     <div class="actions">
       <button class="btn btn-outline" id="modalAdd">Add to cart</button>
       <button class="btn btn-primary" id="modalBuy">Buy now — ${money(p.price)}</button>
-      ${p.sample ? '<a class="btn btn-outline" href="' + p.sample + '" download>Free sample PDF</a>' : ""}
+      ${p.sample ? '<a class="btn btn-outline" href="' + p.sample + '" target="_blank" rel="noopener">View free sample PDF</a>' : ""}
     </div>`;
   modalOverlay.classList.add("open");
   document.getElementById("closeModal").addEventListener("click", closeModal);
